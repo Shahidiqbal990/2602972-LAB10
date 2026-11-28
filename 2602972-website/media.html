@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shahid Iqbal | Graphics and Media</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header"><div class="brand"><div class="brand-mark">S</div><div><strong>Shahid Iqbal</strong><span>BS Computer Science · First Semester</span></div></div><nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tables.html">Timetable & Lists</a></li>
+        <li><a href="register.html">Registration</a></li>
+        <li><a href="media.html" class="active" aria-current="page">Graphics & Media</a></li>
+      </ul>
+    </nav></header>
+  <main>
+    <section class="page-intro"><p class="eyebrow">HTML graphics and embedded media</p><h1>My Graphics and Media Page</h1><p>This page demonstrates Canvas, SVG, my own introduction video and audio recording, and an embedded page from my website.</p></section>
+    <div class="media-grid">
+      <section class="media-card"><h2>House Using Canvas</h2><canvas id="houseCanvas" width="520" height="320" aria-label="A house with a blue body, roof, sun and caption">Your browser does not support the HTML canvas element.</canvas><p class="muted">JavaScript draws the house using a rectangle, a circle, lines and text.</p></section>
+      <section class="media-card"><h2>House Using SVG</h2><svg viewBox="0 0 520 320" role="img" aria-label="SVG illustration of a house with a roof, sun, cloud, door and window"><rect x="125" y="125" width="230" height="155" rx="5" fill="#b9def5" stroke="#102b4e" stroke-width="4"/><polygon points="100,130 240,25 380,130" fill="#1769aa" stroke="#102b4e" stroke-width="4"/><circle cx="430" cy="65" r="34" fill="#f4bd4f" stroke="#d99b25" stroke-width="3"/><ellipse cx="85" cy="65" rx="42" ry="18" fill="#d8e9f5" stroke="#8bb7d8" stroke-width="2"/><rect x="215" y="190" width="55" height="90" rx="4" fill="#9b6947" stroke="#102b4e" stroke-width="3"/><line x1="242" y1="190" x2="242" y2="280" stroke="#f4eadf" stroke-width="2"/><circle cx="258" cy="236" r="4" fill="#f4bd4f"/><text x="240" y="307" text-anchor="middle" font-size="18" fill="#102b4e" font-weight="700">My House</text></svg><p class="muted">This SVG uses a rectangle, polygon, circle, ellipse, line and text.</p></section>
+      <section class="media-card"><h2>My Introduction Video</h2><video controls playsinline preload="metadata" poster="assets/video-poster.jpg"><source src="assets/shahid-introduction.mp4" type="video/mp4">Your browser does not support HTML video.</video><p class="muted">My personal introduction video (about 13 seconds).</p></section>
+      <section class="media-card"><h2>My Audio Recording</h2><audio controls preload="metadata"><source src="assets/shahid-introduction.mp3" type="audio/mpeg">Your browser does not support HTML audio.</audio><p class="muted">My uploaded MP3 voice recording (about 13 seconds).</p></section>
+    </div>
+    <section class="panel panel-spaced"><h2>My Website Inside an Iframe</h2><iframe src="index.html" title="Embedded preview of Shahid's home page" loading="lazy"></iframe><p class="muted">This iframe displays the home page of my own website.</p></section>
+  </main>
+  <footer class="site-footer"><p>© 2026 Shahid Iqbal · Reg. No. 2602972</p></footer>
+  <script>
+    // Canvas drawing: house body (rectangle), sun (arc), roof and ground (lines), and text.
+    const canvas = document.getElementById('houseCanvas');
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#eaf4fc';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#b9def5';
+    ctx.fillRect(130, 130, 230, 145);
+    ctx.strokeStyle = '#102b4e';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(105, 137);
+    ctx.lineTo(245, 32);
+    ctx.lineTo(385, 137);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.fillStyle = '#f4bd4f';
+    ctx.beginPath();
+    ctx.arc(435, 65, 28, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#7fa7c8';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(45, 276);
+    ctx.lineTo(475, 276);
+    ctx.stroke();
+    ctx.fillStyle = '#9b6947';
+    ctx.fillRect(220, 190, 58, 85);
+    ctx.fillStyle = '#102b4e';
+    ctx.font = 'bold 20px Arial';
+    ctx.fillText('Shahid’s House', 183, 305);
+  </script>
+</body>
+</html>
